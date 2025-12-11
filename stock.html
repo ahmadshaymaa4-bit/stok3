@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Arama</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .product-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0px 0px 5px #ccc;
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th, table td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Stok Arama</h1>
+
+    <input type="text" id="code" placeholder="Ürün Kodu yazın...">
+    <button onclick="searchProduct()">Ara</button>
+
+    <div class="product-box" id="productBox">
+        <h2 id="pName"></h2>
+        <p><b>Ürün Kodu:</b> <span id="pCode"></span></p>
+        <p><b>Fiyat:</b> <span id="pPrice"></span></p>
+        <p><b>Renk:</b> <span id="pColor"></span></p>
+        <p><b>Beden:</b> <span id="pSize"></span></p>
+
+        <h3>Stok Detay</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Depo</th>
+                    <th>Miktar</th>
+                </tr>
+            </thead>
+            <tbody id="stockTable"></tbody>
+        </table>
+    </div>
+
+    <script>
+
+        // ⭐⭐⭐ قاعدة البيانات اليدوية ⭐⭐⭐
+        // هون بتحطي المنتجات كلها لحالك
+        const products = [
+            {
+                code: "101ABY24S",
+                name: "C.A - 9167C",
+                price: "₺50.000,00",
+                color: "Bordo",
+                size: "36-38-40-42-44",
+                stock: [
+                    { depo: "Sur Stok", qty: 1 },
+                    { depo: "Sur Reyon", qty: 1 },
+                    { depo: "Cadde Stok", qty: 1 },
+                    { depo: "Cadde Reyon", qty: 1 }
+                ]
+            },
+
+            {
+                code: "25-4305",
+                price: "₺34.900,00",
+                color: "Mavi, yeşil, pembe",
+                size: "38, 40, 42, 44, 46",
+                stock: [
+                    { depo: "Sur Stok", qty: 5 },
+                    { depo: "Cadde Stok", qty: 2 }
+                ]
+            }
+
+            // ⭐⭐ هون فيك تضيفي منتجات قد ما بدك ⭐⭐
+        ];
+
+        // ⭐⭐⭐ زر البحث ⭐⭐⭐
+        function searchProduct() {
+            let code = document.getElementById("code").value.trim();
+
+            let product = products.find(p => p.code.toLowerCase().includes(code.toLowerCase()));
+
+            if (!product) {
+                alert("Ürün bulunamadı!");
+                return;
+            }
+
+            document.getElementById("productBox").style.display = "block";
+            document.getElementById("pName").innerText = product.name;
+            document.getElementById("pCode").innerText = product.code;
+            document.getElementById("pPrice").innerText = product.price;
+            document.getElementById("pColor").innerText = product.color;
+            document.getElementById("pSize").innerText = product.size;
+
+            let table = "";
+            product.stock.forEach(s => {
+                table += '<tr><td>${s.depo}</td><td>${s.qty}</td></tr>';
+            });
+
+            document.getElementById("stockTable").innerHTML = table;
+        }
+
+    </script>
+
+</body>
+</html>
